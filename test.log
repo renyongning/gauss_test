@@ -1,0 +1,19 @@
+test graph datagen-8_3-zf
+graphid:33007
+bfs_id: 6
+cdlp_max_it:  10
+pr_df:  0.85
+pr_it:  10
+sssp_id:  6
+-----cpu_bfs-----
+----cdlp-----
+----pagerank-----
+----wcc-----
+next
+----sssp-----
+-----gpu_bfs-----
+----gpu_pagerank-----
+----gpu_wcc-----
+next
+----gpu_sssp-----
+end

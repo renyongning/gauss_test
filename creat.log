@@ -1,0 +1,13 @@
+===================================== START ========================================
+/home/humx/LDBCdata
+postgres
+Creat graph: datagen-sf3k-fb
+You are now connected to database "ldbc" as user "renyn".
+BEGIN
+CREATE Graph
+COPY 5823999999
+COPY 33484375
+COMMIT
+total time: 31899949  ms
+===================================== Next Graph ========================================
+===================================== END ========================================

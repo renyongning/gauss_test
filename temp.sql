@@ -1,0 +1,5 @@
+\c ldbc
+\timing
+select * from gpu_sssp( 6,33007);
+\q
+
