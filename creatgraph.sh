@@ -9,8 +9,8 @@ for graph in "${dataset[@]}"; do
     graph_name="$graph"
     graph_v_path="${DATA_HOME}/v_${graph}.csv"
     graph_e_path="${DATA_HOME}/e_${graph}.csv"
-    vname="v_${graph_name}_"
-    ename="e_${graph_name}_"
+    vname="v_${graph_name}"
+    ename="e_${graph_name}"
     if [ -f "${graph_v_path}" ]; then
     # 替换 SQL 文件中的变量并执行
         #graph_v_path=$(echo "${graph_v_path}" | sed 's/-/_/g')

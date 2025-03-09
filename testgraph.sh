@@ -3,9 +3,11 @@ source ./dataset.sh
 > ./test.log
 #运行select * from mm_graph;得到图名称以及对应的图编号
 # graph500_26无法导入
-declare -A graphid=(["datagen-8_3-zf"]=33007)
+declare -A graphid=(["dota_league"]=32771)
+declare -A edgeid=(["dota_league"]=32787)
 for graphname in "${!graphid[@]}";do
     graph_id=${graphid[${graphname}]}
+    edge_id=${edgeid[${graphname}]}
     echo test graph ${graphname}>>./test.log
     echo graphid:${graph_id} >>./test.log
     graph_name="${graphname}"
@@ -17,6 +19,7 @@ for graphname in "${!graphid[@]}";do
     #测试cpu_bfs
     echo "-----cpu_bfs-----">>./test.log
     sed -e "s|@graphid|${graphid[${graphname}]}|g" \
+    -e "s|@eid|${edgeid[${graphname}]}|g" \
     -e "s|@start|${bfs_id}|g" "${SQLpath}/cpu_bfs.sql" > "temp.sql"
     (gsql -d ${database_name} -f temp.sql) > "${outputpath}/cpu_bfs_${graphname}" 2>&1 #获得测试结果
     #测试cdlp
@@ -39,6 +42,7 @@ for graphname in "${!graphid[@]}";do
     if $weighted; then {
     echo "----sssp-----" >>./test.log
     sed -e "s|@start|${sssp_id}|g" \
+    -e "s|@eid|${edgeid[${graphname}]}|g" \
     -e "s|@graphid|${graphid[${graphname}]}|g" "${SQLpath}/cpu_sssp.sql" > "temp.sql"
     (gsql -d ${database_name} -f temp.sql) > "${outputpath}/cpu_sssp_${graphname}" 2>&1 #获得测试结果
     } else {
@@ -48,6 +52,7 @@ for graphname in "${!graphid[@]}";do
     #测试gpu_bfs
     echo "-----gpu_bfs-----">>./test.log
     sed -e "s|@graphid|${graphid[${graphname}]}|g" \
+    -e "s|@eid|${edgeid[${graphname}]}|g" \
     -e "s|@start|${bfs_id}|g" "${SQLpath}/gpu_bfs.sql" > "temp.sql"
     (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_bfs_${graphname}" 2>&1 #获得测试结果
     #测试cdlp
@@ -56,11 +61,11 @@ for graphname in "${!graphid[@]}";do
     #-e "s|@iteration|${cdlp_max_it}|g" "${SQLpath}/gpu_cdlp.sql" > "temp.sql"
     #(gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_cdlp_${graphname}" 2>&1 #获得测试结果
     #测试pagerank
-    echo "----gpu_pagerank-----" >>./test.log
-    sed -e "s|@graphid|${graphid[${graphname}]}|g" \
-    -e "s|@iteration|${pr_it}|g" \
-    -e "s|@damping|${pr_df}|g" "${SQLpath}/gpu_pagerank.sql" > "temp.sql"
-    (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_pagerank_${graphname}" 2>&1 #获得测试结果
+    #echo "----gpu_pagerank-----" >>./test.log
+    #sed -e "s|@graphid|${graphid[${graphname}]}|g" \
+    #-e "s|@iteration|${pr_it}|g" \
+    #-e "s|@damping|${pr_df}|g" "${SQLpath}/gpu_pagerank.sql" > "temp.sql"
+    #(gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_pagerank_${graphname}" 2>&1 #获得测试结果
     #测试wcc
     echo "----gpu_wcc-----" >>./test.log
     sed -e "s|@graphid|${graphid[${graphname}]}|g" "${SQLpath}/gpu_wcc.sql" > "temp.sql"
@@ -71,6 +76,7 @@ for graphname in "${!graphid[@]}";do
     if $weighted; then {
     echo "----gpu_sssp-----" >>./test.log
     sed -e "s|@start|${sssp_id}|g" \
+    -e "s|@eid|${edgeid[${graphname}]}|g" \
     -e "s|@graphid|${graphid[${graphname}]}|g" "${SQLpath}/gpu_sssp.sql" > "temp.sql"
     (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_sssp_${graphname}" 2>&1 #获得测试结果
     } else {

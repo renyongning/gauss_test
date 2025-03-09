@@ -1,10 +1,10 @@
-test graph datagen-8_3-zf
-graphid:33007
-bfs_id: 6
+test graph dota_league
+graphid:32771
+bfs_id: 287770
 cdlp_max_it:  10
 pr_df:  0.85
 pr_it:  10
-sssp_id:  6
+sssp_id:  287770
 -----cpu_bfs-----
 ----cdlp-----
 ----pagerank-----
@@ -12,7 +12,6 @@ sssp_id:  6
 next
 ----sssp-----
 -----gpu_bfs-----
-----gpu_pagerank-----
 ----gpu_wcc-----
 next
 ----gpu_sssp-----

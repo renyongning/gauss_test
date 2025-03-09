@@ -1,5 +1,9 @@
+You are now connected to database "ldbc" as user "renyn".
+BEGIN
  load_graph 
 ------------
           1
 (1 row)
 
+COMMIT
+total time: 3589466  ms

@@ -1,13 +1,13 @@
 ===================================== START ========================================
-/home/humx/LDBCdata
-postgres
-Creat graph: datagen-sf3k-fb
+/home/humx/data
+ldbc
+Creat graph: dota-league
 You are now connected to database "ldbc" as user "renyn".
 BEGIN
 CREATE Graph
-COPY 5823999999
-COPY 33484375
+COPY 101740626
+COPY 61170
 COMMIT
-total time: 31899949  ms
+total time: 492003  ms
 ===================================== Next Graph ========================================
 ===================================== END ========================================
