@@ -21,3 +21,5 @@ declare -A edgeid=(["dota_league"]=32787)
 ```
 图和边表的oid改为本地的oid
 运行./teshgraph.sh
+### 注意
+目前gpu_pagerank测试时进程会进入休眠状态，不知道为什么
