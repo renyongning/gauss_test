@@ -1,5 +1,6 @@
 \c ldbc
 BEGIN;
-update e_dota_league set startlabelid='v_dota_league'::regclass::oid;
+update e_datagen_7_8_zf set startlabelid='v_datagen_7_8_zf'::regclass::oid;
+update e_datagen_7_8_zf set endlabelid='v_datagen_7_8_zf'::regclass::oid;
 COMMIT;
 \q

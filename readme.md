@@ -19,7 +19,5 @@ database_name="ldbc" #存放图数据的数据库
 declare -A graphid=(["dota_league"]=32771)
 declare -A edgeid=(["dota_league"]=32787)
 ```
-图和边表的oid改为本地的oid
+图和v表（注意edge因该时labkind为v的表对应）的oid改为本地的oid
 运行./teshgraph.sh
-### 注意
-目前gpu_pagerank测试时进程会进入休眠状态，不知道为什么

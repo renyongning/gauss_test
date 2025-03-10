@@ -3,8 +3,8 @@ source ./dataset.sh
 > ./test.log
 #运行select * from mm_graph;得到图名称以及对应的图编号
 # graph500_26无法导入
-declare -A graphid=(["dota_league"]=32771)
-declare -A edgeid=(["dota_league"]=32787)
+declare -A graphid=(["datagen_7_8_zf"]=73769)
+declare -A edgeid=(["datagen_7_8_zf"]=73777)
 for graphname in "${!graphid[@]}";do
     graph_id=${graphid[${graphname}]}
     edge_id=${edgeid[${graphname}]}
@@ -61,11 +61,11 @@ for graphname in "${!graphid[@]}";do
     #-e "s|@iteration|${cdlp_max_it}|g" "${SQLpath}/gpu_cdlp.sql" > "temp.sql"
     #(gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_cdlp_${graphname}" 2>&1 #获得测试结果
     #测试pagerank
-    #echo "----gpu_pagerank-----" >>./test.log
-    #sed -e "s|@graphid|${graphid[${graphname}]}|g" \
-    #-e "s|@iteration|${pr_it}|g" \
-    #-e "s|@damping|${pr_df}|g" "${SQLpath}/gpu_pagerank.sql" > "temp.sql"
-    #(gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_pagerank_${graphname}" 2>&1 #获得测试结果
+    echo "----gpu_pagerank-----" >>./test.log
+    sed -e "s|@graphid|${graphid[${graphname}]}|g" \
+    -e "s|@iteration|${pr_it}|g" \
+    -e "s|@damping|${pr_df}|g" "${SQLpath}/gpu_pagerank.sql" > "temp.sql"
+    (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_pagerank_${graphname}" 2>&1 #获得测试结果
     #测试wcc
     echo "----gpu_wcc-----" >>./test.log
     sed -e "s|@graphid|${graphid[${graphname}]}|g" "${SQLpath}/gpu_wcc.sql" > "temp.sql"
