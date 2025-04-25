@@ -1,10 +1,23 @@
-test graph dota_league
-graphid:32771
-bfs_id: 287770
+[2025-04-25 23:30:01.792][95683][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
+[2025-04-25 23:30:01.888][95683][][gs_ctl]: waiting for server to start...
+............
+[2025-04-25 23:30:13.989][95683][][gs_ctl]:  done
+[2025-04-25 23:30:13.989][95683][][gs_ctl]: server started (/home/renyn/gauss/data)
+[2025-04-25 23:36:19.640][97481][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
+[2025-04-25 23:36:19.739][97481][][gs_ctl]: waiting for server to start...
+.........
+[2025-04-25 23:36:28.975][97481][][gs_ctl]:  done
+[2025-04-25 23:36:28.975][97481][][gs_ctl]: server started (/home/renyn/gauss/data)
+[2025-04-26 00:01:22.565][101112][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
+[2025-04-26 00:01:22.625][101112][][gs_ctl]: waiting for server to start...
+...........
+[2025-04-26 00:01:33.677][101112][][gs_ctl]:  done
+[2025-04-26 00:01:33.677][101112][][gs_ctl]: server started (/home/renyn/gauss/data)
+bfs_id: 6
 cdlp_max_it:  10
 pr_df:  0.85
 pr_it:  10
-sssp_id:  287770
+sssp_id:  6
 -----cpu_bfs-----
 ----cdlp-----
 ----pagerank-----
@@ -12,6 +25,8 @@ sssp_id:  287770
 next
 ----sssp-----
 -----gpu_bfs-----
+----gpu_cdlp-----
+----gpu_pagerank-----
 ----gpu_wcc-----
 next
 ----gpu_sssp-----

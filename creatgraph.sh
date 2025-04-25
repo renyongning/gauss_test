@@ -5,10 +5,11 @@ echo "===================================== START ==============================
 echo "${DATA_HOME}">> creat.log
 echo "${database_name}" >>creat.log
 for graph in "${dataset[@]}"; do
-    echo "Creat graph: $graph" >> creat.log
+    echo "Creat graph: ${graph}" >> creat.log
     graph_name="$graph"
     graph_v_path="${DATA_HOME}/v_${graph}.csv"
     graph_e_path="${DATA_HOME}/e_${graph}.csv"
+    echo "${graph_v_path} ${graph_e_paht} " >>creat.log
     vname="v_${graph_name}"
     ename="e_${graph_name}"
     if [ -f "${graph_v_path}" ]; then

@@ -1,5 +1,5 @@
 \c ldbc
 \timing
-select * from gpu_sssp( 287770,32771,32787);
+select * from gpu_sssp( 6,90205,90213);
 \q
 

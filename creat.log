@@ -1,13 +1,14 @@
-===================================== START ========================================
-/home/humx/data
-ldbc
-Creat graph: dota-league
 You are now connected to database "ldbc" as user "renyn".
 BEGIN
-CREATE Graph
-COPY 101740626
-COPY 61170
+UPDATE 65582534
+UPDATE 65582534
 COMMIT
-total time: 492003  ms
-===================================== Next Graph ========================================
-===================================== END ========================================
+BEGIN
+UPDATE 68371494
+UPDATE 68371494
+COMMIT
+BEGIN
+UPDATE 35783396
+UPDATE 35783396
+COMMIT
+total time: 936291  ms

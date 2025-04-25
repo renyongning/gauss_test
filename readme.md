@@ -11,7 +11,11 @@ database_name="ldbc" #存放图数据的数据库
 3.修改dataset.sh为想要使用的图名，要与文件名中的graphname相同
 ### 创建数据集
 运行creategraph.sh
-执行SQL/changelabel.sql中的指令
+修改并执行SQL/changelabel.sql中的指令
+```
+./creatgraph.sh > ./creat.log 2.&1 &
+gsql -d ldbc -f ./SQL/change_label.sql > ./creat.log 2>&1 &
+```
 ### 导入内存
 在数据库中运行select * from load_graph(@graphid);命令
 ### 运行测试

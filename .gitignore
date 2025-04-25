@@ -1,4 +1,2 @@
-/load.log
-/test.log
-/creat.log
-/temp.sql
+*.log
+temp.sql

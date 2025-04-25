@@ -1,10 +1,10 @@
 source ./config.sh
 source ./dataset.sh
 > ./test.log
-#运行select * from mm_graph;得到图名称以及对应的图编号
-# graph500_26无法导入
-declare -A graphid=(["datagen_7_8_zf"]=73769)
-declare -A edgeid=(["datagen_7_8_zf"]=73777)
+#运行select * from mm_graph;得到图名称以及对应的图编号,填入graphid
+#运行select * from mm_label; 得到vnode编号，填入edgeid(这里edgeid应该为v表内容)
+declare -A graphid=(["datagen_7_7_zf"]=81961 ["datagen_7_5_fb"]=90205 ["kgs"]=90179)
+declare -A edgeid=(["datagen_7_7_zf"]=81969 ["datagen_7_5_fb"]=90213 ["kgs"]=90187)
 for graphname in "${!graphid[@]}";do
     graph_id=${graphid[${graphname}]}
     edge_id=${edgeid[${graphname}]}
@@ -12,8 +12,8 @@ for graphname in "${!graphid[@]}";do
     echo graphid:${graph_id} >>./test.log
     graph_name="${graphname}"
     #开始导入
-    #gs_ctl start -D $HOME/gauss/graphdata -l ~/postgresqlo.log #启动进程
-    #./loadgraph.sh ${graph_id} #导入内存
+    gs_ctl start -D $HOME/gauss/data -l $HOME/gauss/log/gausslog2 #启动进程
+    gsql -d ldbc -c "select * from load_graph(${graph_id});" > ./load.log 2>&1
     #开始测试
     source read_properties.sh >> ./test.log
     #测试cpu_bfs
@@ -56,10 +56,11 @@ for graphname in "${!graphid[@]}";do
     -e "s|@start|${bfs_id}|g" "${SQLpath}/gpu_bfs.sql" > "temp.sql"
     (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_bfs_${graphname}" 2>&1 #获得测试结果
     #测试cdlp
-    #echo "----gpu_cdlp-----" >>./test.log
-    #sed -e "s|@graphid|${graphid[${graphname}]}|g" \
-    #-e "s|@iteration|${cdlp_max_it}|g" "${SQLpath}/gpu_cdlp.sql" > "temp.sql"
-    #(gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_cdlp_${graphname}" 2>&1 #获得测试结果
+    echo "----gpu_cdlp-----" >>./test.log
+    sed -e "s|@graphid|${graphid[${graphname}]}|g" \
+    -e "s|@iteration|${cdlp_max_it}|g" \
+    -e "s|@direct|${directed}|g" "${SQLpath}/gpu_cdlp.sql" > "temp.sql"
+    (gsql -d ${database_name} -f temp.sql) > "${outputpath}/gpu_cdlp_${graphname}" 2>&1 #获得测试结果
     #测试pagerank
     echo "----gpu_pagerank-----" >>./test.log
     sed -e "s|@graphid|${graphid[${graphname}]}|g" \
@@ -84,8 +85,8 @@ for graphname in "${!graphid[@]}";do
     }
     fi
     #杀死进程
-    #pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
-    #kill ${pid}
+    pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
+    kill ${pid}
     sleep 60
 done
 echo "end" >>./test.log

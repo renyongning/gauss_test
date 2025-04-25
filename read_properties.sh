@@ -7,9 +7,9 @@ if grep -q "weight-property" ${properties_file}; then {
 fi
 directed_str=$(grep "\.directed =" ${properties_file} | cut -d '=' -f 2)
 if [ $directed_str == "true" ]; then {
-    directed=true
+    directed="1"
 } else {
-    directed=false
+    directed="0"
 }
 fi
 bfs_id=$(grep "bfs\.source-vertex =" ${properties_file} | cut -d '=' -f 2 | sed 's/ //g') #加入去空格处理

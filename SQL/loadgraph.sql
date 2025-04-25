@@ -1,5 +1,5 @@
 \c ldbc
 BEGIN;
-select * from load_graph(73769);
+select * from load_graph(@graphid);
 COMMIT;
 \q
