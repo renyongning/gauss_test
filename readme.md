@@ -58,8 +58,7 @@ gsql -d ldbc -f ./SQL/change_label.sql > ./creat.log 2>&1 &
 ```
 ### 查看数据集状态
 select * from mm_gaph();
-### 导入内存
-在数据库中运行select * from load_graph(@graphid);命令
+select * from mm_label();
 ### 运行测试
 修改testgraph.sh中的两个字典 为graphname:graphid,注意graphnam中 '-' 要换为'_',如：
 ```

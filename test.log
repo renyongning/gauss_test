@@ -1,33 +1,88 @@
-[2025-04-25 23:30:01.792][95683][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
-[2025-04-25 23:30:01.888][95683][][gs_ctl]: waiting for server to start...
-............
-[2025-04-25 23:30:13.989][95683][][gs_ctl]:  done
-[2025-04-25 23:30:13.989][95683][][gs_ctl]: server started (/home/renyn/gauss/data)
-[2025-04-25 23:36:19.640][97481][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
-[2025-04-25 23:36:19.739][97481][][gs_ctl]: waiting for server to start...
-.........
-[2025-04-25 23:36:28.975][97481][][gs_ctl]:  done
-[2025-04-25 23:36:28.975][97481][][gs_ctl]: server started (/home/renyn/gauss/data)
-[2025-04-26 00:01:22.565][101112][][gs_ctl]: gs_ctl started,datadir is /home/renyn/gauss/data 
-[2025-04-26 00:01:22.625][101112][][gs_ctl]: waiting for server to start...
-...........
-[2025-04-26 00:01:33.677][101112][][gs_ctl]:  done
-[2025-04-26 00:01:33.677][101112][][gs_ctl]: server started (/home/renyn/gauss/data)
+-------test graph kgs----
+-------graphid:90179--------
+2025年 05月 16日 星期五 16:48:07 CST
+
+----start load graph----
+bfs_id: 239044
+cdlp_max_it:  10
+pr_df:  0.85
+pr_it:  10
+sssp_id:  239044
+
+-----cpu_bfs-----
+
+----cdlp-----
+----pagerank-----
+
+----wcc-----
+
+----sssp-----
+
+-----gpu_bfs-----
+
+----gpu_cdlp-----
+
+----gpu_pagerank-----
+
+----gpu_wcc-----
+
+----gpu_sssp-----
+-------test graph datagen_7_7_zf----
+-------graphid:81961--------
+2025年 05月 16日 星期五 16:48:07 CST
+
+----start load graph----
 bfs_id: 6
 cdlp_max_it:  10
 pr_df:  0.85
 pr_it:  10
 sssp_id:  6
+
 -----cpu_bfs-----
+
 ----cdlp-----
 ----pagerank-----
+
 ----wcc-----
-next
+
 ----sssp-----
+
 -----gpu_bfs-----
+
 ----gpu_cdlp-----
+
 ----gpu_pagerank-----
+
 ----gpu_wcc-----
-next
+
+----gpu_sssp-----
+-------test graph datagen_7_5_fb----
+-------graphid:90205--------
+2025年 05月 16日 星期五 16:48:07 CST
+
+----start load graph----
+bfs_id: 6
+cdlp_max_it:  10
+pr_df:  0.85
+pr_it:  10
+sssp_id:  6
+
+-----cpu_bfs-----
+
+----cdlp-----
+----pagerank-----
+
+----wcc-----
+
+----sssp-----
+
+-----gpu_bfs-----
+
+----gpu_cdlp-----
+
+----gpu_pagerank-----
+
+----gpu_wcc-----
+
 ----gpu_sssp-----
 end
