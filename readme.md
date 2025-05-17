@@ -1,4 +1,4 @@
-## 使用脚本测试opengauss ldbc算子流程
+## 使用脚本测试 ldbc算子流程
 ### 图算子准备
 cd contrib/ldbc<br>
 make<br>
@@ -57,8 +57,8 @@ COMMIT;
 gsql -d ldbc -f ./SQL/change_label.sql > ./creat.log 2>&1 &
 ```
 ### 查看数据集状态
-select * from mm_gaph();
-select * from mm_label();
+select * from mm_gaph;
+select * from mm_label;
 ### 运行测试
 修改testgraph.sh中的两个字典 为graphname:graphid,注意graphnam中 '-' 要换为'_',如：
 ```

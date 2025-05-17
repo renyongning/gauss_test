@@ -3,8 +3,8 @@ source ./dataset.sh
 >./test.log
 #运行select * from mm_graph;得到图名称以及对应的图编号,填入graphid
 #运行select * from mm_label; 得到vnode编号，填入edgeid(这里edgeid应该为v表内容)
-declare -A graphid=(["datagen_7_7_zf"]=81961 ["datagen_7_5_fb"]=90205 ["kgs"]=90179)
-declare -A edgeid=(["datagen_7_7_zf"]=81969 ["datagen_7_5_fb"]=90213 ["kgs"]=90187)
+declare -A graphid=(["dota_league"]=98564)
+declare -A edgeid=(["dota_league"]=98572)
 for graphname in "${!graphid[@]}";do
     graph_id=${graphid[${graphname}]}
     edge_id=${edgeid[${graphname}]}
@@ -12,10 +12,10 @@ for graphname in "${!graphid[@]}";do
     echo graphid:${graph_id} >>./test.log
     graph_name="${graphname}"
     #开始导入
-    gs_ctl start -D $HOME/gauss/data -l $HOME/gauss/log/gausslog2 >> ./test.log 2>&1 #启动进程
+    #gs_ctl start -D $HOME/gauss/data -l $HOME/gauss/log/gausslog2 >> ./test.log 2>&1 #启动进程
     echo "----start load graph----" >> ./test.log
     echo $(date)>>./test.log
-    gsql -d ldbc -c "select * from load_graph(${graph_id});" >> ./test.log 2>&1
+    #gsql -d ldbc -c "select * from load_graph(${graph_id});" >> ./test.log 2>&1
     #开始测试
     source read_properties.sh >> ./test.log
     #测试cpu_bfs
@@ -99,8 +99,8 @@ for graphname in "${!graphid[@]}";do
     }
     fi
     #杀死进程
-    pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
-    kill ${pid}
-    sleep 60
+    #pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
+    #kill ${pid}
+    #sleep 60
 done
 echo "end" >>./test.log

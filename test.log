@@ -1,88 +1,30 @@
--------test graph kgs----
--------graphid:90179--------
-2025年 05月 16日 星期五 16:48:07 CST
-
+test graph dota_league
+graphid:98564
 ----start load graph----
-bfs_id: 239044
+2025年 05月 17日 星期六 09:35:24 CST
+bfs_id: 287770
 cdlp_max_it:  10
 pr_df:  0.85
 pr_it:  10
-sssp_id:  239044
-
+sssp_id:  287770
 -----cpu_bfs-----
-
+2025年 05月 17日 星期六 09:35:24 CST
 ----cdlp-----
+2025年 05月 17日 星期六 09:35:26 CST
 ----pagerank-----
-
+2025年 05月 17日 星期六 09:35:35 CST
 ----wcc-----
-
+2025年 05月 17日 星期六 09:35:36 CST
 ----sssp-----
-
+2025年 05月 17日 星期六 09:35:37 CST
 -----gpu_bfs-----
-
+2025年 05月 17日 星期六 09:35:38 CST
 ----gpu_cdlp-----
-
+2025年 05月 17日 星期六 09:36:02 CST
 ----gpu_pagerank-----
-
+2025年 05月 17日 星期六 09:36:13 CST
 ----gpu_wcc-----
-
+2025年 05月 17日 星期六 09:36:36 CST
 ----gpu_sssp-----
--------test graph datagen_7_7_zf----
--------graphid:81961--------
-2025年 05月 16日 星期五 16:48:07 CST
-
-----start load graph----
-bfs_id: 6
-cdlp_max_it:  10
-pr_df:  0.85
-pr_it:  10
-sssp_id:  6
-
------cpu_bfs-----
-
-----cdlp-----
-----pagerank-----
-
-----wcc-----
-
-----sssp-----
-
------gpu_bfs-----
-
-----gpu_cdlp-----
-
-----gpu_pagerank-----
-
-----gpu_wcc-----
-
-----gpu_sssp-----
--------test graph datagen_7_5_fb----
--------graphid:90205--------
-2025年 05月 16日 星期五 16:48:07 CST
-
-----start load graph----
-bfs_id: 6
-cdlp_max_it:  10
-pr_df:  0.85
-pr_it:  10
-sssp_id:  6
-
------cpu_bfs-----
-
-----cdlp-----
-----pagerank-----
-
-----wcc-----
-
-----sssp-----
-
------gpu_bfs-----
-
-----gpu_cdlp-----
-
-----gpu_pagerank-----
-
-----gpu_wcc-----
-
-----gpu_sssp-----
+2025年 05月 17日 星期六 09:36:58 CST
 end
