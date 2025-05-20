@@ -12,10 +12,14 @@ for graphname in "${!graphid[@]}";do
     echo graphid:${graph_id} >>./test.log
     graph_name="${graphname}"
     #开始导入
-    #gs_ctl start -D $HOME/gauss/data -l $HOME/gauss/log/gausslog2 >> ./test.log 2>&1 #启动进程
+    if ($auto_load);then
+        gs_ctl start -D $HOME/gauss/data -l $HOME/gauss/log/gausslog2 >> ./test.log 2>&1 #启动进程
+    fi
     echo "----start load graph----" >> ./test.log
     echo $(date)>>./test.log
-    #gsql -d ldbc -c "select * from load_graph(${graph_id});" >> ./test.log 2>&1
+    if ($auto_load);then
+        gsql -d ldbc -c "select * from load_graph(${graph_id});" >> ./test.log 2>&1
+    fi
     #开始测试
     source read_properties.sh >> ./test.log
     #测试cpu_bfs
@@ -98,9 +102,11 @@ for graphname in "${!graphid[@]}";do
         echo $(date)>>./test.log
     }
     fi
-    #杀死进程
-    #pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
-    #kill ${pid}
-    #sleep 60
+    if ($auto_load);then
+        #杀死进程
+        pid=$(ps -ef|grep /home/renyn/gauss| awk 'NR==1 {print $2}')
+        kill ${pid}
+        sleep 60
+    fi
 done
 echo "end" >>./test.log
